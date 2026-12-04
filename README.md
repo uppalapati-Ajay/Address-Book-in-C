@@ -4,11 +4,11 @@
 
 ### A menu-driven **contact manager** in pure C that **validates every entry** and **saves to a file**.
 
-![language](https://img.shields.io/badge/language-C-22d3ee?style=for-the-badge&logo=c&logoColor=white)
-![menu](https://img.shields.io/badge/menu-add%20%C2%B7%20search%20%C2%B7%20edit%20%C2%B7%20delete%20%C2%B7%20sort-a78bfa?style=for-the-badge)
-![rules](https://img.shields.io/badge/validation%20rules-19-f472b6?style=for-the-badge)
-![tests](https://img.shields.io/badge/scripted%20checks-45%20passed-34d399?style=for-the-badge)
-![storage](https://img.shields.io/badge/storage-contacts.txt-fbbf24?style=for-the-badge)
+![language](https://img.shields.io/badge/language-C-1f9bd1?style=for-the-badge&logo=c&logoColor=white)
+![menu](https://img.shields.io/badge/menu-add%20%C2%B7%20search%20%C2%B7%20edit%20%C2%B7%20delete%20%C2%B7%20sort-7e57d6?style=for-the-badge)
+![rules](https://img.shields.io/badge/validation%20rules-19-e2508d?style=for-the-badge)
+![tests](https://img.shields.io/badge/scripted%20checks-45%20passed-13a58c?style=for-the-badge)
+![storage](https://img.shields.io/badge/storage-contacts.txt-e8a317?style=for-the-badge)
 
 [**Live demo**](#-live-demo) · [**Features**](#-features) · [**Validation**](#-validation) · [**How it works**](#-how-it-works) · [**Sorting**](#-sorting) · [**Storage**](#-storage) · [**Build and run**](#-build-and-run) · [**Next steps**](#-next-steps)
 
