@@ -1,307 +1,198 @@
-# 📒 Address Book Management System in C
+<div align="center">
 
-A menu-driven **Address Book Management System** developed using the C programming language to manage contact information efficiently. The application allows users to create, search, edit, delete, display, and sort contacts through an interactive console interface.
+<img src="assets/banner.svg" alt="Address Book in C - a menu-driven contact manager" width="100%"/>
 
-The project demonstrates practical implementation of **C programming, structures, functions, string manipulation, input validation, sorting algorithms, and file handling**.
+### A menu-driven **contact manager** in pure C that **validates every entry** and **saves to a file**.
 
-## 📌 Table of Contents
+![language](https://img.shields.io/badge/language-C-22d3ee?style=for-the-badge&logo=c&logoColor=white)
+![menu](https://img.shields.io/badge/menu-add%20%C2%B7%20search%20%C2%B7%20edit%20%C2%B7%20delete%20%C2%B7%20sort-a78bfa?style=for-the-badge)
+![rules](https://img.shields.io/badge/validation%20rules-19-f472b6?style=for-the-badge)
+![tests](https://img.shields.io/badge/scripted%20checks-45%20passed-34d399?style=for-the-badge)
+![storage](https://img.shields.io/badge/storage-contacts.txt-fbbf24?style=for-the-badge)
 
-- [About the Project](#-about-the-project)
-- [Features](#-features)
-- [Technologies Used](#-technologies-used)
-- [Project Structure](#-project-structure)
-- [How It Works](#-how-it-works)
-- [Input Validation](#-input-validation)
-- [Sorting Mechanism](#-sorting-mechanism)
-- [File Handling](#-file-handling)
-- [Compilation and Execution](#-compilation-and-execution)
-- [Sample Execution](#-sample-execution)
-- [Learning Outcomes](#-learning-outcomes)
-- [Future Improvements](#-future-improvements)
-- [Author](#-author)
+[**Live demo**](#-live-demo) · [**Features**](#-features) · [**Validation**](#-validation) · [**How it works**](#-how-it-works) · [**Sorting**](#-sorting) · [**Storage**](#-storage) · [**Build and run**](#-build-and-run) · [**Next steps**](#-next-steps)
 
-## 🚀 About the Project
+</div>
 
-The Address Book Management System is a console-based application designed to simplify contact management. It provides a menu-driven interface through which users can perform different operations on stored contact details.
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-Each contact contains three fields:
+<sub>Every picture on this page is an animated SVG that loops by itself (no video, no JavaScript). View this page on github.com in a normal browser to see them move.</sub>
 
-- **Name:** Contact person's name
-- **Phone:** Contact phone number
-- **Email:** Contact email address
+<p align="center"><img src="assets/features.svg" alt="Address Book features: add contacts, search, edit and delete, sort, 19 validation rules, saved to a file" width="100%"/></p>
 
-The application uses structures to organize contact information, functions to separate program operations, and file handling to save and load contacts between program executions.
 
-The project also includes validation checks to reduce invalid entries and prevent duplicate names, phone numbers, and email addresses.
+<p align="center"><img src="assets/h-demo.svg" alt="01 Live demo" width="100%"/></p>
 
-## ✨ Features
+<a id="-live-demo"></a>
 
-### 1. Add Contact
-- Add a new contact to the address book.
-- Validate the entered name, phone number, and email address.
-- Prevent duplicate contact details.
-- Save the updated contact list to a file.
+Real keystrokes, real output. This terminal shows what the program printed when I ran it, not answers typed by hand.
 
-### 2. Search Contact
-- Search contacts by name.
-- Search contacts by phone number.
-- Search contacts by email address.
-- Display matching contacts and allow the user to select a result.
+<p align="center"><img src="assets/terminal.svg" alt="Animated terminal: sort and list, add a contact, rejected bad input, search, edit and delete, saved to contacts.txt" width="100%"/></p>
 
-### 3. Edit Contact
-- Select an existing contact.
-- Update the name, phone number, and email address.
-- Validate the updated information before saving.
+A first start (no `contacts.txt` yet) loads **10 sample contacts**, so you can try every menu item at once:
 
-### 4. Delete Contact
-- Select the contact to be deleted.
-- Confirm the deletion before proceeding.
-- Rearrange the remaining contacts after deletion.
-- Save the updated contact list.
+```console
+$ ./a.out
+  Enter your choice: 5
+  Enter sort choice: 1
+  Sorting contacts by name...
 
-### 5. Display and Sort Contacts
-- Display the stored contacts in a formatted table.
-- Sort contacts alphabetically by name.
-- Sort contacts by phone number.
-- Sort contacts by email address.
+║ 1     ║ Alice Smith          ║ 0987654321   ║ alice@example.com            ║
+║ 2     ║ Bob Johnson          ║ 1112223333   ║ bob@company.com              ║
+║ 3     ║ Carol White          ║ 4445556666   ║ carol@company.com            ║
+║ 4     ║ David Brown          ║ 7778889999   ║ david@example.com            ║
+║ 5     ║ Eve Davis            ║ 6665554444   ║ eve@example.com              ║
+```
 
-### 6. Data Persistence
-- Save contact details in a text file.
-- Load previously saved contacts when the application starts.
-- Retain contact information between program executions.
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-### 7. Input Validation
-- Check name format and minimum letter count.
-- Validate phone number length and digits.
-- Validate email format according to the project's rules.
-- Prevent duplicate names, phone numbers, and email addresses.
 
-## 🛠️ Technologies Used
+<p align="center"><img src="assets/h-features.svg" alt="02 Features" width="100%"/></p>
 
-| Technology | Purpose |
+<a id="-features"></a>
+
+| Menu | Action | What it does |
+|:---:|---|---|
+| **1** | Add contact | Asks for name, phone and email. Each one is checked before it is accepted. The contact is saved to `contacts.txt` at once. |
+| **2** | Search | By name, phone or email. Matches the **start** of the text and ignores capital letters, so `al` finds `Alice Smith`. |
+| **3** | Edit | Pick a contact by its number and enter a new name, phone and email. The new values go through the same checks. |
+| **4** | Delete | Pick a contact by its number. It asks `y` or `n` first. After a delete the list closes the gap. |
+| **5** | List and sort | Shows all contacts as a table, sorted by name, phone or email. |
+| **6** | Exit | Leaves the program. Nothing is lost, because every change was already saved. |
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
+
+
+<p align="center"><img src="assets/h-validation.svg" alt="03 Validation" width="100%"/></p>
+
+<a id="-validation"></a>
+
+Bad data never reaches the list. Each field is checked rule by rule, the **first broken rule is named**, and the program asks again.
+
+<p align="center"><img src="assets/validation.svg" alt="Animated checklist: the name Al is rejected at the third rule, the phone 5555555555 at the second, the email ajay@gmail.org at the third, then good values are accepted" width="100%"/></p>
+
+| Field | Rules (19 in total) |
 |---|---|
-| C Programming | Core application development |
-| Structures | Organizing contact information |
-| Functions | Modular program design |
-| Arrays | Storing multiple contacts |
-| Strings | Processing names, phone numbers, and emails |
-| Pointers | Passing the address book to functions |
-| File Handling | Saving and loading contact records |
-| String Library | Comparing and copying strings |
-| Character Handling | Validating characters |
-| Bubble Sort | Sorting contact records |
-| Makefile | Managing the build process |
+| **Name** (4) | not empty · only letters and spaces · at least 3 letters · not used before |
+| **Phone** (4) | exactly 10 characters · starts with 6, 7, 8 or 9 · digits only · not used before |
+| **Email** (11) | not empty · only lowercase letters, digits, `@` and `.` · has an `@` · only one `@` · has a dot · only one dot · text before the `@` · text between `@` and the dot · text after the dot · ends with `.com` · not used before |
 
-## 📂 Project Structure
+The menus are checked too. Letters where a number is expected print `Invalid input!`, and a number outside the menu prints `Invalid menu choice!`.
 
-```text
-Address-Book-in-C/
-│
-├── main.c
-├── contact.c
-├── contact.h
-├── file.c
-├── file.h
-├── populate.c
-├── populate.h
-├── Makefile
-├── README.md
-└── .gitignore
-```
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-**File descriptions:**
 
-- `main.c` — Contains the main function, menu display, and user interaction.
-- `contact.c` — Implements contact creation, searching, editing, deletion, sorting, and validation.
-- `contact.h` — Defines the contact structures, maximum contact count, and function declarations.
-- `file.c` — Implements saving contacts to a file and loading contacts at startup.
-- `file.h` — Contains declarations for the file-handling functions.
-- `populate.c` — Provides sample contacts for initial population when no saved contacts are loaded.
-- `populate.h` — Declares the sample-contact population function.
-- `Makefile` — Contains build instructions for compiling the project.
-- `README.md` — Documents the project and explains how to use it.
-- `.gitignore` — Specifies files that should not be tracked by Git.
+<p align="center"><img src="assets/h-how.svg" alt="04 How it works" width="100%"/></p>
 
-**Note:** The program creates or uses `contacts.txt` at runtime to store contact information. This data file is not required to be included in the public repository.
+<a id="-how-it-works"></a>
 
-## ⚙️ How It Works
+<p align="center"><img src="assets/pipeline.svg" alt="Animated flow: load, fill, menu, act, check, save" width="100%"/></p>
 
-The application follows a menu-driven approach.
-
-1. Initialize the address book.
-2. Load previously saved contacts from the data file.
-3. Populate sample contacts if no contacts are loaded.
-4. Display the main menu.
-5. Accept the user's choice.
-6. Execute the selected contact management operation.
-7. Save changes when contacts are added, edited, or deleted.
-8. Continue until the user selects Exit.
-
-### Main Menu
+### Project structure
 
 ```text
-╔═════════════════════════════════════════════╗
-║              ADDRESS BOOK                   ║
-╠═════════════════════════════════════════════╣
-║  1. Add Contact                             ║
-║  2. Search Contact                          ║
-║  3. Edit Contact                            ║
-║  4. Delete Contact                          ║
-║  5. List / Sort Contacts                    ║
-║  6. Exit                                    ║
-╚═════════════════════════════════════════════╝
+address-book-in-c/
+├── main.c            menu loop, the switch on your choice
+├── contact.c         create, search, edit, delete, list and sort, plus all validation
+├── contact.h         Contact and AddressBook structs, MAX_CONTACTS, prototypes
+├── file.c / file.h   saveContactsToFile() and loadContactsFromFile()
+├── populate.c / .h   10 sample contacts for a first start
+├── contacts.txt      the saved data, one contact per line
+├── tests/            scripted test (45 checks)
+└── assets/           the animated pictures on this page
 ```
 
-## 🔐 Input Validation
+| Function | File | Job |
+|---|---|---|
+| `initialize()` | contact.c | loads `contacts.txt`; fills the list with samples if the file is empty |
+| `createContact()` | contact.c | asks for the three fields, validates them, saves |
+| `searchContact()` | contact.c | prefix search on name, phone or email |
+| `editContact()` | contact.c | replaces a contact after validating the new values |
+| `deleteContact()` | contact.c | asks `y` or `n`, shifts the list left, saves |
+| `listContacts()` | contact.c | bubble sort on the chosen key, then prints the table |
+| `saveContactsToFile()` | file.c | writes `name,phone,email` lines |
+| `loadContactsFromFile()` | file.c | reads them back with `fscanf` |
 
-The project implements validation functions to check the information entered by the user.
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-### Name Validation
-- The name must not be empty.
-- The name must contain at least three alphabetic characters.
-- Only alphabetic characters and spaces are accepted.
-- Duplicate names are rejected.
 
-### Phone Number Validation
-- The phone number must contain exactly ten digits.
-- The first digit must be between 6 and 9.
-- Only numeric digits are accepted.
-- Duplicate phone numbers are rejected.
+<p align="center"><img src="assets/h-sort.svg" alt="05 Sorting" width="100%"/></p>
 
-### Email Validation
-- The email must not be empty.
-- Exactly one `@` symbol is required.
-- Exactly one dot is allowed.
-- Characters must appear before `@`, between `@` and `.`, and after the dot.
-- Only lowercase letters, digits, `@`, and `.` are accepted.
-- The email must end with `.com`.
-- Duplicate email addresses are rejected.
+<a id="-sorting"></a>
 
-These checks follow the validation rules implemented in the current project and are not intended to cover every valid real-world email address.
+`listContacts()` uses **bubble sort**. Two neighbours are compared with `strcmp()`, and they swap places when they are in the wrong order. The sort key is your choice: **1** name, **2** phone, **3** email.
 
-## 🔄 Sorting Mechanism
+<p align="center"><img src="assets/sort.svg" alt="Animated bubble sort of six contacts by name, 15 comparisons, ending sorted" width="100%"/></p>
 
-The application uses the **Bubble Sort algorithm** to arrange contacts according to the selected field.
+> **Good to know:** sorting reorders the list in memory, so the **next save writes the contacts to the file in that order**. I checked it: sort by name, then add a contact, and `contacts.txt` is in alphabetical order with the new person at the end.
 
-Available sorting options:
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-- Sort by name
-- Sort by phone number
-- Sort by email address
 
-The program compares adjacent contact fields and swaps the corresponding contact records when they are out of order.
+<p align="center"><img src="assets/h-storage.svg" alt="06 Storage" width="100%"/></p>
 
-**Time complexity:** Bubble Sort has an average and worst-case time complexity of \(O(n^2)\), making it suitable for understanding sorting with the project's limited contact capacity.
+<a id="-storage"></a>
 
-## 💾 File Handling
+Contacts live in a plain text file, **one line per contact**: `name,phone,email`. At start the program reads each line into a `Contact`, and the whole list is one `AddressBook` struct.
 
-File handling is used to preserve contact information between executions.
+<p align="center"><img src="assets/storage.svg" alt="Animated: one line of contacts.txt split at the commas into name[50], phone[20] and email[50], filling a 120-byte Contact inside the 100-slot AddressBook" width="100%"/></p>
 
-### Saving Contacts
-- Opens `contacts.txt` in write mode.
-- Writes each contact's name, phone number, and email separated by commas.
-- Closes the file after writing.
+```c
+#define MAX_CONTACTS 100
 
-### Loading Contacts
-- Opens `contacts.txt` in read mode when the program starts.
-- Reads stored contact records.
-- Loads records into the address book until the file ends or the contact limit is reached.
-- Uses sample contacts if no records are loaded.
+typedef struct
+{
+    char name[50];
+    char phone[20];
+    char email[50];
+} Contact;                         /* 120 bytes (measured with sizeof) */
 
-The application supports a maximum of **100 contacts**, as defined by `MAX_CONTACTS`.
+typedef struct
+{
+    Contact contacts[MAX_CONTACTS];
+    int contactCount;
+} AddressBook;                     /* 12,004 bytes (measured with sizeof) */
+```
 
-## 💻 Compilation and Execution
+<p align="center"><img src="assets/stats.svg" alt="Address Book by the numbers: 1,108 lines of C, 19 validation rules, 100 contacts, 120 bytes per contact, 0 Valgrind errors" width="100%"/></p>
 
-### Prerequisites
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-- A C compiler such as GCC.
-- A terminal or command prompt.
-- Make, if you want to use the provided Makefile.
 
-### Compile Using GCC
+<p align="center"><img src="assets/h-build.svg" alt="07 Build and run" width="100%"/></p>
 
-From the project directory, run:
+<a id="-build-and-run"></a>
 
 ```bash
-gcc main.c contact.c file.c populate.c -o address_book
+git clone https://github.com/uppalapati-Ajay/Address-Book-in-C.git
+cd Address-Book-in-C
+
+make            # builds ./a.out  (same as: gcc contact.c file.c main.c populate.c -o a.out)
+./a.out         # run it
+
+make test       # 45 scripted checks, run in a temporary folder (your contacts.txt is never touched)
 ```
 
-### Run on Linux
+The test feeds keystrokes to the real program and checks what it prints: the first-start list, all three sort keys, every validation message, duplicates, search, edit, delete, and that a new contact is still there after a restart.
 
-```bash
-./address_book
-```
+**Memory check:** one session using add, search, sort, edit and delete ran under `valgrind --leak-check=full` with **0 errors**. The program uses plain arrays and never calls `malloc`, so there is nothing to leak.
 
-### Run on Windows
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"/></p>
 
-```bash
-address_book.exe
-```
 
-### Compile Using Makefile
+<p align="center"><img src="assets/h-next.svg" alt="08 Next steps" width="100%"/></p>
 
-If your Makefile defines the appropriate build target, run:
+<a id="-next-steps"></a>
 
-```bash
-make
-```
+<p align="center"><img src="assets/roadmap.svg" alt="Roadmap: done items and the next ideas" width="100%"/></p>
 
-Then execute the generated program according to the target and output filename defined in the Makefile.
+I like to be honest about what is not finished yet:
 
-## 🧪 Sample Execution
+- **Input length is not limited.** The `scanf` calls read a whole line, and the buffers are 50 and 20 characters. Width limits such as `%49[^\n]` would make it safe against very long input.
+- **End of input can loop.** If the input stream ends in the middle of a prompt (for example Ctrl+D), the validation loop keeps asking. Checking the return value of `scanf` fixes it.
+- **At most 100 contacts.** `MAX_CONTACTS` is a fixed array. A list that grows with `malloc` / `realloc` would remove the limit.
+- **Compiler notes.** Building with `-Wall -Wextra` prints 8 warnings, all about ignoring the return value of `scanf`. That is the same fix as above.
 
-```text
-Enter your choice: 1
+Ideas and pull requests are welcome.
 
-CREATE NEW CONTACT
-
-Enter name: Ravi Kumar
-Enter phone number: 9876543210
-Enter email: ravi@example.com
-
-Contact created successfully!
-```
-
-The application validates each field before creating the contact. If a value does not satisfy the project's validation rules or already exists, an error message is displayed and the user is prompted again.
-
-## 🎯 Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Writing modular C programs using functions.
-- Defining and using structures.
-- Working with arrays, pointers, and strings.
-- Implementing Create, Read, Update, and Delete (CRUD) operations.
-- Performing input validation and duplicate checking.
-- Implementing Bubble Sort.
-- Reading from and writing to text files.
-- Managing source files using header files.
-- Compiling and organizing a multi-file C application.
-- Using GitHub for source code management and project presentation.
-
-## 🔮 Future Improvements
-
-Potential enhancements for future versions include:
-
-- Case-insensitive duplicate detection.
-- More flexible email validation.
-- Improved handling of malformed or corrupted data files.
-- Confirmation and recovery options for data-changing operations.
-- Search by partial name and more advanced search filters.
-- Improved portability of the console interface.
-- Unit tests for validation and contact management functions.
-
-## 👨‍💻 Author
-
-**Ajay Uppalapati**
-
-Electronics and Communication Engineering graduate interested in Embedded Systems, C Programming, Linux, and software development.
-
-### Connect With Me
-
-- GitHub: [uppalapati-Ajay](https://github.com/uppalapati-Ajay)
-- LinkedIn: www.linkedin.com/in/ajay-uppalapati-06865124b
-
----
-
-If you find this project useful for learning C programming, feel free to explore the source code and suggest improvements.
+<p align="center"><img src="assets/footer.svg" alt="Made by Ajay Chowdary Uppalapati, github.com/uppalapati-Ajay" width="100%"/></p>
