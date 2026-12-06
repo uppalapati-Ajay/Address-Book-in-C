@@ -8,6 +8,7 @@
 ![menu](https://img.shields.io/badge/menu-add%20%C2%B7%20search%20%C2%B7%20edit%20%C2%B7%20delete%20%C2%B7%20sort-7e57d6?style=for-the-badge)
 ![rules](https://img.shields.io/badge/validation%20rules-19-e2508d?style=for-the-badge)
 ![tests](https://img.shields.io/badge/scripted%20checks-45%20passed-13a58c?style=for-the-badge)
+![license](https://img.shields.io/badge/license-MIT-97ca00?style=for-the-badge)
 ![storage](https://img.shields.io/badge/storage-contacts.txt-e8a317?style=for-the-badge)
 
 [**Live demo**](#-live-demo) · [**Features**](#-features) · [**Validation**](#-validation) · [**How it works**](#-how-it-works) · [**Sorting**](#-sorting) · [**Storage**](#-storage) · [**Build and run**](#-build-and-run) · [**Next steps**](#-next-steps)
@@ -194,5 +195,9 @@ I like to be honest about what is not finished yet:
 - **Compiler notes.** Building with `-Wall -Wextra` prints 8 warnings, all about ignoring the return value of `scanf`. That is the same fix as above.
 
 Ideas and pull requests are welcome.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 <p align="center"><img src="assets/footer.svg" alt="Made by Ajay Chowdary Uppalapati, github.com/uppalapati-Ajay" width="100%"/></p>
